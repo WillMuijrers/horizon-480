@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ＨＯＲＩＺＯＮ ４８０ — 地平線ドライブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="block left">
+      <div class="lbl">ＡＦＳＴＡＮＤ　距離</div>
+      <div id="dist" class="big">0<span>m</span></div>
+      <div id="best" class="small">RECORD 0 m</div>
+    </div>
+    <div class="block center">
+      <div class="lbl">ＴＩＪＤ　時間</div>
+      <div id="time" class="huge">20.00</div>
+    </div>
+    <div class="block right">
+      <div class="lbl">ＢＯＯＳＴ　加速</div>
+      <div id="boosts" class="big">0</div>
+      <div class="lbl red">ＰＵＴＴＥＮ　<span id="holes">0</span></div>
+    </div>
+  </div>
+
+  <div id="speedo">
+    <div id="speedrow"><div id="speed">0</div><div id="kmh">km/h</div></div>
+    <div id="speedbar"><div id="speedfill"></div></div>
+    <div id="boostbar"><div id="boostfill"></div><span>ＢＯＯＳＴ</span></div>
+  </div>
+
+  <canvas id="tach" width="460" height="460"></canvas>
+  <div id="msg"></div>
+  <div id="hint">← → BAAN　·　↑ OPSCHAKELEN　·　↓ TERUGSCHAKELEN　·　M GELUID　·　R OPNIEUW</div>
+</div>
+
+<div id="flash"></div>
+
+<div id="overlay">
+  <div id="loading" class="screen">
+    <div class="title">HORIZON <b>480</b></div>
+    <div class="jp">地平線ドライブ　・　ローディング</div>
+    <div id="loadbar"><div id="loadfill"></div></div>
+    <div id="loadtxt">VOLVO 480 LADEN… 0%</div>
+  </div>
+
+  <div id="titlescreen" class="screen hidden">
+    <div class="title">HORIZON <b>480</b></div>
+    <div class="jp">地平線ドライブ　・　ＶＯＬＶＯ　４８０　・　１９８７</div>
+    <div class="card">
+      <p class="lead">Race zo ver mogelijk naar de horizon in <b>20 seconden</b>.</p>
+      <ul>
+        <li><span class="k">← →</span> wissel van baan</li>
+        <li><span class="k">↑ ↓</span> schakelen — schakel op bij het <i>rode</i> gebied</li>
+        <li><span class="cy">◆ BOOST</span> pakken = sneller</li>
+        <li><span class="or">● PUTJE</span> = flink afremmen — en terugschakelen!</li>
+      </ul>
+    </div>
+    <div class="press">DRUK OP SPATIE / TAP OM TE STARTEN</div>
+    <div class="small" id="titlebest"></div>
+  </div>
+
+  <div id="results" class="screen hidden">
+    <div class="jp">タイムアップ　・　ＴＩＭＥ　ＵＰ</div>
+    <div id="rank">S</div>
+    <div id="rdist">0 m</div>
+    <div id="newrec" class="hidden">★ ＮＩＥＵＷ　ＲＥＣＯＲＤ ★</div>
+    <div class="stats">
+      <div><span>TOPSNELHEID</span><b id="rtop">0</b></div>
+      <div><span>GEM. SNELHEID</span><b id="ravg">0</b></div>
+      <div><span>BOOSTS</span><b id="rboost">0</b></div>
+      <div><span>PUTTEN</span><b id="rholes">0</b></div>
+      <div><span>RECORD</span><b id="rbest">0</b></div>
+    </div>
+    <div class="press">SPATIE / TAP = NOG EEN KEER</div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
