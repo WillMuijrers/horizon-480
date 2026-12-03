@@ -33,9 +33,11 @@ const rand = (a, b) => a + Math.random() * (b - a);
 // =====================================================================
 // RENDERER / SCENE
 // =====================================================================
+const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+if (IS_TOUCH) document.body.classList.add('touch');
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_TOUCH ? 1 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.NoToneMapping;
 
@@ -745,6 +747,7 @@ let touch0 = null;
 addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; touch0 = { x: t.clientX, y: t.clientY }; }, { passive: true });
 addEventListener('touchend', (e) => {
   if (!touch0) return;
+  if (e.target.closest && e.target.closest('#touchctl')) { touch0 = null; return; }
   const t = e.changedTouches[0];
   const dx = t.clientX - touch0.x, dy = t.clientY - touch0.y;
   touch0 = null;
@@ -753,7 +756,20 @@ addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 40) { steer(dx); return; }
   steer(t.clientX < innerWidth / 2 ? -1 : 1);
 });
-addEventListener('mousedown', (e) => { if (e.button === 0) primary(); });
+addEventListener('mousedown', (e) => { if (e.button === 0 && !(e.target.closest && e.target.closest('#touchctl'))) primary(); });
+const shiftBtn = document.querySelector('#touchctl .up');
+document.querySelectorAll('#touchctl button').forEach((b) => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    b.classList.add('on');
+    const a = b.dataset.act;
+    if (a === 'left') steer(-1); else if (a === 'right') steer(1);
+    else if (a === 'up') shiftUp(); else if (a === 'down') shiftDown();
+  });
+  const off = () => b.classList.remove('on');
+  b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
 
 // =====================================================================
 // LOAD THE VOLVO
@@ -916,10 +932,13 @@ function render(dt) {
   camera.position.set(
     baseX + (Math.random() - 0.5) * shake,
     2.15 - 0.35 * sn + (Math.random() - 0.5) * shake + (S.mode === 'title' ? 0.4 : 0),
-    6.6 - 0.9 * sn
+    (6.6 - 0.9 * sn) * (camera.aspect < 1 ? 0.8 : 1)
   );
   camera.lookAt(P.x * 0.75, 0.95, -14);
-  camera.fov = 60 + 36 * sn * sn + 10 * P.fovKick + 6 * bn;
+  const vfov = 60 + 36 * sn * sn + 10 * P.fovKick + 6 * bn;
+  // smal/portret scherm: houd de horizontale kijkhoek gelijk zodat beide banen in beeld blijven
+  const widen = Math.max(1, 1.35 / camera.aspect);
+  camera.fov = Math.min(125, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(vfov) / 2) * widen)));
   camera.updateProjectionMatrix();
   sky.position.copy(camera.position);
 
@@ -974,6 +993,7 @@ function render(dt) {
     el.boosts.textContent = P.boosts;
     el.holes.textContent = P.holes;
     drawTach(el.tach, P.rpm, P.gear, S.t, REDLINE);
+    if (IS_TOUCH) shiftBtn.classList.toggle('hot', S.mode === 'race' && P.gear < 6 && P.rpm >= REDLINE - 350);
   }
   if (msgTimer > 0) { msgTimer -= dt; if (msgTimer <= 0) el.msg.classList.remove('show'); }
 }

@@ -23,16 +23,16 @@
 <div id="hud" class="hidden">
   <div id="topbar">
     <div class="block left">
-      <div class="lbl">ＡＦＳＴＡＮＤ　距離</div>
+      <div class="lbl">ＡＦＳＴＡＮＤ<i class="jpx">　距離</i></div>
       <div id="dist" class="big">0<span>m</span></div>
       <div id="best" class="small">RECORD 0 m</div>
     </div>
     <div class="block center">
-      <div class="lbl">ＴＩＪＤ　時間</div>
+      <div class="lbl">ＴＩＪＤ<i class="jpx">　時間</i></div>
       <div id="time" class="huge">20.00</div>
     </div>
     <div class="block right">
-      <div class="lbl">ＢＯＯＳＴ　加速</div>
+      <div class="lbl">ＢＯＯＳＴ<i class="jpx">　加速</i></div>
       <div id="boosts" class="big">0</div>
       <div class="lbl red">ＰＵＴＴＥＮ　<span id="holes">0</span></div>
     </div>
@@ -47,6 +47,16 @@
   <canvas id="tach" width="460" height="460"></canvas>
   <div id="msg"></div>
   <div id="hint">← → BAAN　·　↑ OPSCHAKELEN　·　↓ TERUGSCHAKELEN　·　M GELUID　·　R OPNIEUW</div>
+  <div id="touchctl">
+    <div class="pad left">
+      <button data-act="left" aria-label="Linkerbaan">◀</button>
+      <button data-act="right" aria-label="Rechterbaan">▶</button>
+    </div>
+    <div class="pad right">
+      <button data-act="down" aria-label="Terugschakelen">▼</button>
+      <button data-act="up" class="up" aria-label="Opschakelen">▲<small>SHIFT</small></button>
+    </div>
+  </div>
 </div>
 
 <div id="flash"></div>
@@ -65,8 +75,8 @@
     <div class="card">
       <p class="lead">Race zo ver mogelijk naar de horizon in <b>20 seconden</b>.</p>
       <ul>
-        <li><span class="k">← →</span> wissel van baan</li>
-        <li><span class="k">↑ ↓</span> schakelen — schakel op bij het <i>rode</i> gebied</li>
+        <li><span class="k">← →</span> wissel van baan <span class="mob">(◀ ▶ knoppen)</span></li>
+        <li><span class="k">↑ ↓</span> schakelen — schakel op bij het <i>rode</i> gebied <span class="mob">(▲ ▼)</span></li>
         <li><span class="cy">◆ BOOST</span> pakken = sneller</li>
         <li><span class="or">● PUTJE</span> = flink afremmen — en terugschakelen!</li>
       </ul>
